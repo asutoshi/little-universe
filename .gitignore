@@ -1,0 +1,9 @@
+# Local test output and generated files
+preview-*.png
+*.zip
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
+.env.*
