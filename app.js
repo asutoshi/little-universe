@@ -414,16 +414,20 @@
   $('resetMatch').addEventListener('click',resetMatch);
 
   // Letter envelope: easy to personalize in content.js.
-  const letterGreeting=$('letterRead').querySelector('h2');
+  const letterRead=$('letterRead');
+  const letterGreeting=letterRead.querySelector('h2');
   letterGreeting.textContent=CONTENT.letter.greeting;
-  const letterParagraphs=$('letterRead').querySelectorAll('p');
-  letterParagraphs.forEach(p=>p.remove());
-  const signoff=$('letterRead').querySelector('.letter-signoff');
   CONTENT.letter.paragraphs.forEach(line=>{
-    const p=document.createElement('p');p.textContent=line;
-    signoff.before(p);
+    const paragraph=document.createElement('p');
+    if(typeof line==='string'){
+      paragraph.textContent=line;
+    }else{
+      const emphasis=document.createElement('strong');
+      emphasis.textContent=line.emphasis;
+      paragraph.append(emphasis);
+    }
+    letterRead.append(paragraph);
   });
-  signoff.textContent=CONTENT.letter.signoff;
   let letterOpen=false;
   $('letterToggle').addEventListener('click',()=>{
     letterOpen=!letterOpen;
