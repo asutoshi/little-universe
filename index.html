@@ -21,13 +21,13 @@
   <div class="ambient ambient-two" aria-hidden="true"></div>
 
   <header class="topbar">
-    <button class="brand" type="button" id="brandHome" aria-label="Return to the universe home">
-      <span class="brand-sparkle">✦</span><span class="brand-label">the little universe</span>
+    <button class="brand" type="button" id="brandHome" aria-label="The Little Universe home">
+      <span class="brand-sparkle" aria-hidden="true">✦</span><span class="brand-label">the little universe</span>
     </button>
     <div class="topbar-actions">
       <span class="now-playing" id="nowPlaying" aria-live="polite"><span class="now-playing-symbol" aria-hidden="true">♫</span><span id="trackName">waiting for starlight</span></span>
       <span id="previewFlag" class="preview-flag" hidden>PREVIEW MODE</span>
-      <button class="audio-control" id="audioToggle" type="button" aria-label="Turn music on" aria-pressed="false" title="Play original cozy instrumental soundtrack">
+      <button class="audio-control" id="audioToggle" type="button" aria-label="Sound off" aria-pressed="false" title="Play original cozy instrumental soundtrack">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
         <span class="audio-label">sound off</span>
       </button>
@@ -46,15 +46,15 @@
       </div>
       <div class="gate-copy scene-copy">
         <p class="eyebrow"><span class="tiny-line"></span> A LITTLE SECRET FOR LAIBA <span class="tiny-line"></span></p>
-        <h1 id="gateHeading">Some things are<br><em>worth waiting for.</em></h1>
+        <h1 id="gateHeading" tabindex="-1">Some things are<br><em>worth waiting for.</em></h1>
         <p class="lede">There's a little universe waiting to meet you.<br class="desktop-break" /> Its doors open when your special day begins.</p>
         <div class="countdown" aria-label="Time remaining until March 21, 2027 at midnight Indian time" role="timer">
           <div class="countdown-unit"><span id="days" class="countdown-number">000</span><span class="countdown-label">days</span></div>
-          <span class="countdown-sep">:</span>
+          <span class="countdown-sep" aria-hidden="true">:</span>
           <div class="countdown-unit"><span id="hours" class="countdown-number">00</span><span class="countdown-label">hours</span></div>
-          <span class="countdown-sep">:</span>
+          <span class="countdown-sep" aria-hidden="true">:</span>
           <div class="countdown-unit"><span id="minutes" class="countdown-number">00</span><span class="countdown-label">minutes</span></div>
-          <span class="countdown-sep">:</span>
+          <span class="countdown-sep" aria-hidden="true">:</span>
           <div class="countdown-unit"><span id="seconds" class="countdown-number">00</span><span class="countdown-label">seconds</span></div>
         </div>
         <p class="date-caption">21 MARCH 2027 <span aria-hidden="true">✦</span> 12:00 AM IST</p>
@@ -68,9 +68,9 @@
       <div class="welcome-content scene-copy">
         <p class="eyebrow">TODAY, THE STARS ALIGNED</p>
         <button class="small-ornament secret-ornament" id="tinySecret" type="button" aria-label="Discover a little secret" title="A tiny secret">✦ &nbsp; ✧ &nbsp; ✦</button>
-        <h1 id="welcomeHeading">Happy Birthday,<br /><em>Laiba.</em></h1>
+        <h1 id="welcomeHeading" tabindex="-1">Happy Birthday,<br /><em>Laiba.</em></h1>
         <p class="lede">This isn't just a website.<br /> It's a little world made just for you.</p>
-        <button class="btn btn-primary" type="button" data-go="universe"><span>Enter your universe</span><span class="btn-arrow">↗</span></button>
+        <button class="btn btn-primary" type="button" data-go="universe"><span>Enter your universe</span><span class="btn-arrow" aria-hidden="true">↗</span></button>
         <p class="quiet-note">headphones recommended · sound optional</p>
       </div>
     </section>
@@ -78,38 +78,38 @@
     <section id="universe" class="screen screen-universe" aria-labelledby="universeHeading" hidden>
       <div class="section-head">
         <p class="eyebrow">YOUR OWN LITTLE CORNER OF THE COSMOS</p>
-        <h1 id="universeHeading">A universe of <em>little things.</em></h1>
+        <h1 id="universeHeading" tabindex="-1">A universe of <em>little things.</em></h1>
         <p class="lede">Pick a place. There is something waiting for you in every corner.</p>
       </div>
       <div class="world-grid">
-        <button type="button" class="world-card world-stars" data-go="constellation" aria-label="Enter Our Constellation world">
-          <span class="card-number">01 / 04</span>
+        <button type="button" class="world-card world-stars" data-go="constellation">
+          <span class="card-number" aria-hidden="true">01 / 04</span>
           <span class="world-illustration illustration-stars" aria-hidden="true"><i class="constellation-line cl1"></i><i class="constellation-line cl2"></i><i class="constellation-line cl3"></i><span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="spark s4">✶</span></span>
-          <span class="world-card-bottom"><span><small>THE MEMORIES</small><strong>Our Constellation</strong><span class="world-desc">Moments that deserve their own stars.</span></span><span class="world-arrow">↗</span></span>
+          <span class="world-card-bottom"><span><small aria-hidden="true">THE MEMORIES</small><strong>Our Constellation</strong><span class="world-desc">Moments that deserve their own stars.</span></span><span class="world-arrow" aria-hidden="true">↗</span></span>
         </button>
-        <button type="button" class="world-card world-arcade" data-go="arcade" aria-label="Enter The Little Arcade world">
-          <span class="card-number">02 / 04</span>
+        <button type="button" class="world-card world-arcade" data-go="arcade">
+          <span class="card-number" aria-hidden="true">02 / 04</span>
           <span class="world-illustration illustration-arcade" aria-hidden="true"><span class="arcade-heart">♥</span><span class="arcade-orbit a1"></span><span class="arcade-orbit a2"></span><span class="arcade-spark p1">✦</span><span class="arcade-spark p2">✧</span></span>
-          <span class="world-card-bottom"><span><small>THE GAMES</small><strong>The Little Arcade</strong><span class="world-desc">A little playing, a lot of smiling.</span></span><span class="world-arrow">↗</span></span>
+          <span class="world-card-bottom"><span><small aria-hidden="true">THE GAMES</small><strong>The Little Arcade</strong><span class="world-desc">A little playing, a lot of smiling.</span></span><span class="world-arrow" aria-hidden="true">↗</span></span>
         </button>
-        <button type="button" class="world-card world-letter" data-go="letter" aria-label="Enter Letters To You world">
-          <span class="card-number">03 / 04</span>
+        <button type="button" class="world-card world-letter" data-go="letter">
+          <span class="card-number" aria-hidden="true">03 / 04</span>
           <span class="world-illustration illustration-letter" aria-hidden="true"><span class="envelope-graphic"><span class="envelope-top"></span><span class="envelope-seal">✧</span></span><span class="letter-spark">✦</span></span>
-          <span class="world-card-bottom"><span><small>THE WORDS</small><strong>Letters To You</strong><span class="world-desc">Some things are better written down.</span></span><span class="world-arrow">↗</span></span>
+          <span class="world-card-bottom"><span><small aria-hidden="true">THE WORDS</small><strong>Letters To You</strong><span class="world-desc">Some things are better written down.</span></span><span class="world-arrow" aria-hidden="true">↗</span></span>
         </button>
-        <button type="button" class="world-card world-garden" data-go="garden" aria-label="Enter The Wish Garden world">
-          <span class="card-number">04 / 04</span>
+        <button type="button" class="world-card world-garden" data-go="garden">
+          <span class="card-number" aria-hidden="true">04 / 04</span>
           <span class="world-illustration illustration-garden" aria-hidden="true"><span class="flower f-one">✿</span><span class="flower f-two">✳</span><span class="flower f-three">✿</span><span class="garden-glow"></span></span>
-          <span class="world-card-bottom"><span><small>THE WISHES</small><strong>The Wish Garden</strong><span class="world-desc">A tiny place for beautiful tomorrows.</span></span><span class="world-arrow">↗</span></span>
+          <span class="world-card-bottom"><span><small aria-hidden="true">THE WISHES</small><strong>The Wish Garden</strong><span class="world-desc">A tiny place for beautiful tomorrows.</span></span><span class="world-arrow" aria-hidden="true">↗</span></span>
         </button>
       </div>
       <div class="worlds-progress" aria-live="polite">
         <div class="progress-topline"><span>YOUR JOURNEY THROUGH THE STARS</span><strong id="visitedCount">0 / 4 discovered</strong></div>
         <div class="journey-meter" role="progressbar" aria-label="Worlds discovered" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="journeyMeter"><span id="journeyMeterFill"></span></div>
       </div>
-      <button id="finalePortal" type="button" class="finale-portal" disabled aria-label="The Last Star, a secret that opens after all four worlds have been explored">
-        <span class="finale-portal-icon">✧</span>
-        <span class="finale-portal-copy"><small>ONE MORE LITTLE SECRET</small><strong>The Last Star</strong><span id="finaleHint">Explore all four worlds to unlock this final surprise.</span></span>
+      <button id="finalePortal" type="button" class="finale-portal" disabled>
+        <span class="finale-portal-icon" aria-hidden="true">✧</span>
+        <span class="finale-portal-copy"><small aria-hidden="true">ONE MORE LITTLE SECRET</small><strong>The Last Star</strong><span id="finaleHint">Explore all four worlds to unlock this final surprise.</span></span>
         <span class="finale-portal-arrow" aria-hidden="true">✧</span>
       </button>
       <p class="universe-endnote">four worlds · one secret star · one very special person <span aria-hidden="true">✦</span></p>
@@ -118,9 +118,9 @@
     <section id="constellation" class="screen screen-world constellation-scene" aria-labelledby="constHeading" hidden>
       <div class="world-shell">
         <button class="back-link" type="button" data-go="universe">← Back to the universe</button>
-        <div class="world-heading"><p class="eyebrow">WORLD ONE · THE MEMORIES</p><h1 id="constHeading">Our <em>Constellation.</em></h1><p class="lede">Every star is a little moment. Tap one to discover its story.</p></div>
+        <div class="world-heading"><p class="eyebrow">WORLD ONE · THE MEMORIES</p><h1 id="constHeading" tabindex="-1">Our <em>Constellation.</em></h1><p class="lede">Every star is a little moment. Tap one to discover its story.</p></div>
         <div class="constellation-layout">
-          <div class="sky-map" id="skyMap" aria-label="Interactive map of six memory stars">
+          <div class="sky-map" id="skyMap" role="group" aria-label="Interactive map of six memory stars">
             <svg class="sky-lines" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true"><path d="M96 280 L170 100 L320 155 L446 85 L508 267 L365 337 L96 280 M320 155 L365 337" fill="none" stroke="#b4bbd8" stroke-opacity=".28" stroke-width="1" stroke-dasharray="4 7"/></svg>
             <button class="memory-star ms1 active" type="button" data-memory="0" aria-label="Memory star one" aria-pressed="true">✦</button>
             <button class="memory-star ms2" type="button" data-memory="1" aria-label="25 October 2024 — the day Laiba confessed" aria-pressed="false">✦</button>
@@ -141,7 +141,7 @@
               </div><div class="memory-vignette" id="memoryVignette" hidden>
                 <div class="vignette-art" id="vignetteArt" aria-hidden="true"></div>
                 <p id="vignetteCaption" class="vignette-caption"></p>
-                <button type="button" id="vignetteAction" class="vignette-action" aria-expanded="false">Discover a little detail ✧</button>
+                <button type="button" id="vignetteAction" class="vignette-action" aria-expanded="false" aria-controls="vignetteReveal">Discover a little detail ✧</button>
                 <p id="vignetteReveal" class="vignette-reveal" hidden></p>
               </div><figure class="memory-photo" id="memoryPhotoBlock" hidden><img id="memoryPhoto" alt="" loading="lazy" /><figcaption id="memoryPhotoCaption"></figcaption></figure>
               <div id="labdiEasterEgg" class="labdi-easter-egg">
@@ -159,10 +159,25 @@
     <section id="arcade" class="screen screen-world arcade-scene" aria-labelledby="arcadeHeading" hidden>
       <div class="world-shell">
         <button class="back-link" type="button" data-go="universe">← Back to the universe</button>
-        <div class="world-heading"><p class="eyebrow">WORLD TWO · THE GAMES</p><h1 id="arcadeHeading">The Little <em>Arcade.</em></h1><p class="lede">Two tiny games made for a little fun. No high scores required.</p></div>
+        <div class="world-heading"><p class="eyebrow">WORLD TWO · THE GAMES</p><h1 id="arcadeHeading" tabindex="-1">The Little <em>Arcade.</em></h1><p class="lede">Two tiny games made for a little fun. No high scores required.</p></div>
         <div class="game-grid">
-          <article class="game-card"><div class="game-heading"><span class="game-icon">♡</span><div><h2>Catch a Heart</h2><p>Catch as many hearts as you can in 20 seconds.</p></div></div><div class="score-line"><span>Hearts <strong id="heartScore">0</strong></span><span>Time <strong id="heartTime">20s</strong></span></div><div class="catch-field" id="catchField"><div id="catchIntro" class="game-empty"><span>♡</span><p>Ready for a little heart rush?</p><button type="button" class="btn btn-small" id="startCatch">Start game ↗</button></div></div><p id="catchStatus" class="game-status" aria-live="polite">Tap the hearts before they disappear.</p></article>
-          <article class="game-card"><div class="game-heading"><span class="game-icon">✿</span><div><h2>Memory Match</h2><p>Find all six pairs. Take your time.</p></div></div><div class="score-line"><span>Pairs <strong id="pairScore">0 / 6</strong></span><span>Moves <strong id="moveScore">0</strong></span></div><div class="match-board" id="matchBoard" aria-label="Memory matching game"></div><div class="match-footer"><p id="matchStatus" class="game-status" aria-live="polite">Turn over any two cards to begin.</p><button type="button" class="text-reset" id="resetMatch">↻ Reset</button></div></article>
+          <article class="game-card">
+            <div class="game-heading"><span class="game-icon" aria-hidden="true">♡</span><div><h2 id="catchHeading">Catch a Heart</h2><p>Catch as many hearts as you can in 20 seconds.</p></div></div>
+            <div class="score-line"><span>Hearts <strong id="heartScore">0</strong></span><span>Time <strong id="heartTime">20s</strong></span></div>
+            <div class="catch-field" id="catchField" role="group" aria-labelledby="catchHeading" tabindex="-1">
+              <div id="catchIntro" class="game-empty">
+                <span aria-hidden="true">♡</span><p>Ready for a little heart rush?</p>
+                <button type="button" class="btn btn-small" id="startCatch"><span>Start game</span><span class="small-arrow" aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+            <p id="catchStatus" class="game-status" aria-live="polite">Tap the hearts before they disappear.</p>
+          </article>
+          <article class="game-card">
+            <div class="game-heading"><span class="game-icon" aria-hidden="true">✿</span><div><h2 id="matchHeading">Memory Match</h2><p>Find all six pairs. Take your time.</p></div></div>
+            <div class="score-line"><span>Pairs <strong id="pairScore">0 / 6</strong></span><span>Moves <strong id="moveScore">0</strong></span></div>
+            <div class="match-board" id="matchBoard" role="group" aria-labelledby="matchHeading"></div>
+            <div class="match-footer"><p id="matchStatus" class="game-status" aria-live="polite">Turn over any two cards to begin.</p><button type="button" class="text-reset" id="resetMatch"><span class="small-arrow" aria-hidden="true">↻</span> Reset</button></div>
+          </article>
         </div>
       </div>
     </section>
@@ -170,24 +185,36 @@
     <section id="letter" class="screen screen-world letter-scene" aria-labelledby="letterHeading" hidden>
       <div class="world-shell">
         <button class="back-link" type="button" data-go="universe">← Back to the universe</button>
-        <div class="world-heading"><p class="eyebrow">WORLD THREE · THE WORDS</p><h1 id="letterHeading">Letters <em>To You.</em></h1><p class="lede">Some feelings deserve more than a passing moment.</p></div>
-        <div class="letter-stage"><div class="letter-glow"></div><div class="sealed-letter" id="sealedLetter"><span class="letter-flap"></span><span class="wax-seal">✦</span></div><div class="letter-read" id="letterRead" hidden><span class="letter-kicker">A NOTE, JUST FOR YOU</span><h2>To my favorite person,</h2><p>Somewhere between the smallest moments and the biggest memories, you became such an important part of my world.</p><p>So I made you a tiny universe — one you can explore, play in, and come back to whenever you want a reason to smile.</p><p>And the best part? Our story is still being written.</p><span class="letter-signoff">With all my heart, <em>me</em> ♡</span><span class="placeholder-tag">SAMPLE LETTER · WE'LL MAKE THIS PERSONAL</span></div><button class="btn btn-primary" type="button" id="letterToggle">Open your letter <span class="btn-arrow">↗</span></button></div>
+        <div class="world-heading"><p class="eyebrow">WORLD THREE · THE WORDS</p><h1 id="letterHeading" tabindex="-1">Letters <em>To You.</em></h1><p class="lede">Some feelings deserve more than a passing moment.</p></div>
+        <div class="letter-stage">
+          <div class="letter-glow"></div>
+          <div class="sealed-letter" id="sealedLetter" aria-hidden="true"><span class="letter-flap"></span><span class="wax-seal">✦</span></div>
+          <div class="letter-read" id="letterRead" hidden>
+            <span class="letter-kicker">A NOTE, JUST FOR YOU</span>
+            <h2 tabindex="-1">To my favorite person,</h2>
+            <p>Somewhere between the smallest moments and the biggest memories, you became such an important part of my world.</p>
+            <p>So I made you a tiny universe — one you can explore, play in, and come back to whenever you want a reason to smile.</p>
+            <p>And the best part? Our story is still being written.</p>
+            <span class="letter-signoff">With all my heart, <em>me</em> ♡</span><span class="placeholder-tag">SAMPLE LETTER · WE'LL MAKE THIS PERSONAL</span>
+          </div>
+          <button class="btn btn-primary" type="button" id="letterToggle" aria-expanded="false" aria-controls="letterRead"><span>Open your letter</span><span class="btn-arrow" aria-hidden="true">↗</span></button>
+        </div>
       </div>
     </section>
 
     <section id="garden" class="screen screen-world garden-scene" aria-labelledby="gardenHeading" hidden>
       <div class="world-shell">
         <button class="back-link" type="button" data-go="universe">← Back to the universe</button>
-        <div class="world-heading"><p class="eyebrow">WORLD FOUR · THE WISHES</p><h1 id="gardenHeading">The Wish <em>Garden.</em></h1><p class="lede">Tap the garden to grow a flower. Every flower carries a little wish.</p></div>
+        <div class="world-heading"><p class="eyebrow">WORLD FOUR · THE WISHES</p><h1 id="gardenHeading" tabindex="-1">The Wish <em>Garden.</em></h1><p class="lede">Tap the garden to grow a flower. Every flower carries a little wish.</p></div>
         <div class="garden-stage" id="gardenStage" role="group" aria-label="Interactive wish garden"><div class="garden-moon" aria-hidden="true"></div><div class="garden-ground" aria-hidden="true"></div><div class="garden-message" id="gardenMessage" aria-live="polite">A little garden of good things to come.</div><div class="garden-counter" id="gardenCounter">0 wishes planted</div></div>
-        <div class="garden-actions"><button type="button" class="btn btn-primary" id="plantWish">Plant a wish <span class="btn-arrow">✦</span></button><button type="button" class="text-reset" id="clearGarden">Start a new garden ↺</button></div>
+        <div class="garden-actions"><button type="button" class="btn btn-primary" id="plantWish"><span>Plant a wish</span><span class="btn-arrow" aria-hidden="true">✦</span></button><button type="button" class="text-reset" id="clearGarden">Start a new garden <span class="small-arrow" aria-hidden="true">↺</span></button></div>
         <p class="garden-helper">You can plant as many as you'd like. Your garden stays for this visit.</p>
       </div>
     </section>
     <section id="finale" class="screen screen-world finale-scene" aria-labelledby="finaleHeading" hidden>
       <div class="world-shell">
         <button class="back-link" type="button" data-go="universe">← Back to the universe</button>
-        <div class="world-heading"><p class="eyebrow">A LITTLE SECRET · THE LAST STAR</p><h1 id="finaleHeading">The <em>Last Star.</em></h1><p class="lede">You found every corner of this little universe. There's just one thing left to do.</p></div>
+        <div class="world-heading"><p class="eyebrow">A LITTLE SECRET · THE LAST STAR</p><h1 id="finaleHeading" tabindex="-1">The <em>Last Star.</em></h1><p class="lede">You found every corner of this little universe. There's just one thing left to do.</p></div>
         <div class="finale-stage" id="finaleStage">
           <div class="finale-rings" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="finale-star-sky" id="birthdayStars" aria-hidden="true"></div>
@@ -195,14 +222,14 @@
           <p class="finale-instruction" id="finaleInstruction">For every year, a little star. Make a wish to light up all eighteen.</p>
         </div>
         <div class="finale-action-area">
-          <button class="btn btn-primary" type="button" id="lightStars"><span>Make a wish</span><span class="btn-arrow">✦</span></button>
-          <p id="finaleMessage" class="finale-message" role="status" aria-live="polite" hidden></p>
+          <button class="btn btn-primary" type="button" id="lightStars"><span>Make a wish</span><span class="btn-arrow" aria-hidden="true">✦</span></button>
+          <p id="finaleMessage" class="finale-message" role="status"></p>
           <p class="finale-footnote">A tiny wish under a sky of eighteen stars.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="toast" id="toast" role="status"></div>
 </body>
 </html>

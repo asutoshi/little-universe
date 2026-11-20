@@ -13,7 +13,12 @@
   const CORE_WORLDS = ['constellation','arcade','letter','garden'];
   const CONTENT = window.BIRTHDAY_CONTENT;
   const VISITED_KEY = 'little-universe-visited-v4';
-  function readVisited(){try{return JSON.parse(localStorage.getItem(VISITED_KEY) || '[]')}catch{return []}}
+  function readVisited(){
+    try{
+      const saved=JSON.parse(localStorage.getItem(VISITED_KEY));
+      return Array.isArray(saved)?saved:[];
+    }catch{return []}
+  }
   const visitedWorlds = new Set(readVisited().filter(id=>CORE_WORLDS.includes(id)));
   function saveVisited(){try{localStorage.setItem(VISITED_KEY,JSON.stringify([...visitedWorlds]))}catch{}}
   const $ = (id) => document.getElementById(id);
@@ -31,17 +36,17 @@
     garden:{file:'garden',title:'lanterns in the garden'},
     finale:{file:'welcome',title:'a new little morning'}
   };
-  let musicOn=false,activeAudio=null,audioFade=null,audioEpoch=0;
-
+  let musicOn=false,activeAudio=null,pendingAudio=null,outgoingAudio=null,audioFade=0;
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 
   function showToast(message){
     const node=$('toast');
-    node.textContent=message; node.hidden=false;
+    node.textContent=message;
     clearTimeout(toastTimeout);
-    toastTimeout=setTimeout(()=>node.hidden=true,3200);
+    toastTimeout=setTimeout(()=>node.textContent='',3200);
   }
   const isUnlocked = () => PREVIEW || Date.now() >= UNLOCK_AT;
-  function setScreen(id){
+  function setScreen(id,moveFocus=true){
     if (!SCREENS.includes(id)) return;
     if (!isUnlocked() && id!=='gate') return;
     if (id==='finale' && visitedWorlds.size<4) return;
@@ -54,10 +59,14 @@
     currentScreen=id;
     window.scrollTo({top:0,behavior:'instant'});
     document.title=(id==='gate'?'For Laiba · Something magical is coming':id==='welcome'?'Happy Birthday, Laiba':({universe:'Your Little Universe',constellation:'Our Constellation',arcade:'The Little Arcade',letter:'Letters To You',garden:'The Wish Garden',finale:'The Last Star'}[id]))+' ✦';
-    if(musicOn) playSceneMusic();
-    updateTrackLabel();
     if(id==='arcade' && !$('matchBoard').children.length) resetMatch();
     if(CORE_WORLDS.includes(id)){visitedWorlds.add(id);saveVisited();renderProgress()}
+    if(moveFocus){
+      const headingId=$(id).getAttribute('aria-labelledby');
+      $(headingId).focus({preventScroll:true});
+    }
+    playSceneMusic();
+    updateTrackLabel();
   }
   function home(){setScreen(isUnlocked()?'universe':'gate')}
   function renderProgress(){
@@ -71,8 +80,7 @@
     document.querySelectorAll('.world-card[data-go]').forEach(el=>{
       const discovered=visitedWorlds.has(el.dataset.go);
       el.classList.toggle('discovered',discovered);
-      const number=el.querySelector('.card-number');
-      if(number)number.setAttribute('aria-label',discovered?'Discovered':'Not yet discovered');
+      el.setAttribute('aria-description',discovered?'Discovered':'Not yet discovered');
     });
   }
   $('finalePortal').addEventListener('click',()=>setScreen('finale'));
@@ -94,9 +102,17 @@
   });
 
   // Gate: the countdown is based on an absolute timestamp, not a visitor's timezone.
+  let countdownTimer;
   function paintCountdown(){
-    const delta=Math.max(0,UNLOCK_AT-Date.now());
-    const seconds=Math.floor(delta/1000);
+    clearTimeout(countdownTimer);
+    if(PREVIEW || currentScreen!=='gate') return;
+    const delta=UNLOCK_AT-Date.now();
+    if(delta<=0){
+      const focused=document.activeElement;
+      setScreen('welcome',focused===document.body || $('gate').contains(focused));
+      return;
+    }
+    const seconds=Math.ceil(delta/1000);
     const days=Math.floor(seconds/86400);
     const hours=Math.floor(seconds%86400/3600);
     const minutes=Math.floor(seconds%3600/60);
@@ -105,19 +121,15 @@
     $('hours').textContent=String(hours).padStart(2,'0');
     $('minutes').textContent=String(minutes).padStart(2,'0');
     $('seconds').textContent=String(secs).padStart(2,'0');
-    if(!PREVIEW && delta===0 && currentScreen==='gate') setScreen('welcome');
+    countdownTimer=setTimeout(paintCountdown,delta%1000 || 1000);
   }
-  paintCountdown();
-  setScreen(isUnlocked()?'welcome':'gate');
-  const countdownInterval=setInterval(paintCountdown,1000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)paintCountdown()});
 
   // Low-impact star canvas, behind every scene.
   function startStarfield(){
     const canvas=$('starfield'); const ctx=canvas.getContext('2d');
     if(!ctx) return;
-    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let width=0,height=0,stars=[];
+    let width=0,height=0,stars=[],frameRequest=0,lastDraw=0;
     function resize(){
       width=innerWidth;height=innerHeight;
       const dpr=Math.min(devicePixelRatio||1,2);
@@ -126,20 +138,30 @@
       ctx.setTransform(dpr,0,0,dpr,0,0);
       const count=Math.min(165,Math.max(45,Math.floor((width*height)/10500)));
       stars=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,r:.25+Math.random()*1.3,a:.13+Math.random()*.55,p:Math.random()*Math.PI*2,s:.002+Math.random()*.006}));
+      refresh();
+    }
+    function draw(time){
+      lastDraw=time;
+      ctx.clearRect(0,0,width,height);
+      for(const star of stars){
+        const alpha=reducedMotion.matches?star.a:Math.max(.06,star.a+Math.sin(time*star.s+star.p)*.15);
+        ctx.fillStyle=`rgba(236,228,208,${alpha})`;
+        ctx.beginPath();ctx.arc(star.x,star.y,star.r,0,Math.PI*2);ctx.fill();
+      }
     }
     function frame(time){
-      if(!document.hidden){
-        ctx.clearRect(0,0,width,height);
-        for(const star of stars){
-          const alpha=reduced?star.a:Math.max(.06,star.a+Math.sin(time*star.s+star.p)*.15);
-          ctx.fillStyle=`rgba(236,228,208,${alpha})`;
-          ctx.beginPath();ctx.arc(star.x,star.y,star.r,0,Math.PI*2);ctx.fill();
-        }
-      }
-      if(!reduced)requestAnimationFrame(frame);
+      if(time-lastDraw>=32) draw(time);
+      frameRequest=requestAnimationFrame(frame);
+    }
+    function refresh(){
+      cancelAnimationFrame(frameRequest);
+      if(document.hidden) return;
+      draw(performance.now());
+      if(!reducedMotion.matches) frameRequest=requestAnimationFrame(frame);
     }
     resize();addEventListener('resize',resize,{passive:true});
-    if(reduced) frame(0); else requestAnimationFrame(frame);
+    reducedMotion.addEventListener('change',refresh);
+    document.addEventListener('visibilitychange',refresh);
   }
   startStarfield();
 
@@ -255,63 +277,84 @@
   document.querySelectorAll('.memory-star').forEach(btn=>btn.addEventListener('click',()=>renderMemory(Number(btn.dataset.memory))));
   $('memoryPrevious').addEventListener('click',()=>renderMemory(selectedMemory-1));
   $('memoryNext').addEventListener('click',()=>renderMemory(selectedMemory+1));
+  renderMemory(0);
 
   // Game 1: Heart Catcher. Touch/mouse-friendly, with a real timer and score.
-  let catchClock=null,heartSpawner=null,catchTime=20,catchScore=0,catchActive=false;
-  function removeHearts(){document.querySelectorAll('.falling-heart').forEach(el=>el.remove())}
+  let catchClock,heartSpawner,catchDeadline,catchScore=0,catchActive=false,keyboardCatch=false;
   function stopCatch(leaving=false){
     catchActive=false;
-    if(catchClock!==null)clearInterval(catchClock);
-    if(heartSpawner!==null)clearInterval(heartSpawner);
-    catchClock=null;heartSpawner=null;removeHearts();
+    clearTimeout(catchClock);
+    clearInterval(heartSpawner);
+    const field=$('catchField');
+    const restoreFocus=!leaving && field.contains(document.activeElement);
+    field.querySelectorAll('.falling-heart').forEach(heart=>{
+      heart.getAnimations().forEach(animation=>animation.cancel());
+      heart.remove();
+    });
+    $('catchIntro').hidden=false;
     if(leaving){
-      $('catchIntro').hidden=false;
       $('catchIntro').querySelector('p').textContent='Ready for a little heart rush?';
-      $('startCatch').textContent='Start game ↗';
+      $('startCatch').firstElementChild.textContent='Start game';
       $('heartTime').textContent='20s';$('heartScore').textContent='0';
       $('catchStatus').textContent='Tap the hearts before they disappear.';
     }else{
-      $('catchIntro').hidden=false;
       $('catchIntro').querySelector('p').textContent=catchScore>=20?'A whole sky full of hearts! ♡':`${catchScore} hearts caught. Beautifully done ♡`;
-      $('startCatch').textContent='Play again ↗';
+      $('startCatch').firstElementChild.textContent='Play again';
       $('catchStatus').textContent=`Finished! You caught ${catchScore} heart${catchScore===1?'':'s'}.`;
     }
+    if(restoreFocus) $('startCatch').focus({preventScroll:true});
+  }
+  function paintCatchTime(){
+    const remaining=catchDeadline-performance.now();
+    $('heartTime').textContent=`${Math.max(0,Math.ceil(remaining/1000))}s`;
+    if(remaining<=0) stopCatch();
+    else catchClock=setTimeout(paintCatchTime,remaining%1000 || 1000);
   }
   function spawnHeart(){
-    if(!catchActive)return;
+    if(!catchActive || performance.now()>=catchDeadline)return;
     const field=$('catchField');
     const btn=document.createElement('button');
     btn.type='button';btn.className='falling-heart';btn.textContent=Math.random()<.2?'♥':'♡';
     btn.setAttribute('aria-label','Catch this heart');
-    btn.style.left=`${5+Math.random()*82}%`;
+    btn.style.left=`clamp(8px, ${5+Math.random()*82}%, calc(100% - 60px))`;
     btn.style.top='0px';
     field.appendChild(btn);
     const duration=1700+Math.random()*900;
-    const animation=btn.animate([{transform:'translateY(-60px)'},{transform:`translateY(${field.clientHeight+30}px)`}],{duration,easing:'linear',fill:'forwards'});
-    animation.onfinish=()=>btn.remove();
+    const stationary=keyboardCatch || reducedMotion.matches;
+    const start=stationary?8+Math.random()*(field.clientHeight-68):-60;
+    const end=stationary?start:field.clientHeight+30;
+    const animation=btn.animate([{transform:`translateY(${start}px)`},{transform:`translateY(${end}px)`}],{duration,easing:'linear',fill:'both'});
+    function removeHeart(){
+      const wasFocused=document.activeElement===btn && (keyboardCatch || btn.matches(':focus-visible'));
+      animation.cancel();
+      btn.remove();
+      if(wasFocused) (field.querySelector('.falling-heart') ?? field).focus({preventScroll:true});
+    }
+    animation.onfinish=removeHeart;
+    if(document.activeElement===field) btn.focus({preventScroll:true});
     btn.addEventListener('click',()=>{
       if(!catchActive)return;
+      if(performance.now()>=catchDeadline){paintCatchTime();return;}
       catchScore++;$('heartScore').textContent=String(catchScore);
-      animation.cancel();btn.remove();
+      removeHeart();
     },{once:true});
   }
-  function startCatch(){
+  function startCatch(event){
     stopCatch(true);
-    catchTime=20;catchScore=0;catchActive=true;
+    keyboardCatch=event.detail===0;
+    catchDeadline=performance.now()+20000;
+    catchScore=0;catchActive=true;
+    if(keyboardCatch) $('catchField').focus({preventScroll:true});
     $('catchIntro').hidden=true;
-    $('heartScore').textContent='0';$('heartTime').textContent='20s';
     $('catchStatus').textContent='Catch them! ♡';
     spawnHeart();
     heartSpawner=setInterval(spawnHeart,580);
-    catchClock=setInterval(()=>{
-      catchTime--; $('heartTime').textContent=`${Math.max(catchTime,0)}s`;
-      if(catchTime<=0)stopCatch(false);
-    },1000);
+    paintCatchTime();
   }
   $('startCatch').addEventListener('click',startCatch);
 
   // Game 2: six-pair memory game, with shuffle and guarded asynchronous turns.
-  const symbols=['☾','✿','♡','✦','☕','❀'];
+  const symbols=[['☾','moon'],['✿','flower'],['♡','heart'],['✦','star'],['☕','cup'],['❀','blossom']];
   let deck=[],openCards=[],matched=0,moves=0,turnLocked=false,matchEpoch=0,flipBackTimer=null;
   function shuffle(arr){
     for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
@@ -319,7 +362,7 @@
   }
   function resetMatch(){
     matchEpoch++;clearTimeout(flipBackTimer);
-    deck=shuffle(symbols.flatMap((symbol,index)=>[{symbol,id:`${index}a`,matched:false,open:false},{symbol,id:`${index}b`,matched:false,open:false}]));
+    deck=shuffle(symbols.flatMap(([symbol,name])=>Array.from({length:2},()=>({symbol,name,matched:false,open:false}))));
     openCards=[];matched=0;moves=0;turnLocked=false;
     $('pairScore').textContent='0 / 6';$('moveScore').textContent='0';
     $('matchStatus').textContent='Turn over any two cards to begin.';
@@ -337,7 +380,7 @@
     btn.classList.toggle('flipped',card.open&&!card.matched);
     btn.classList.toggle('matched',card.matched);
     btn.disabled=card.matched;
-    btn.setAttribute('aria-label',card.open||card.matched?`Card showing ${card.symbol}`:`Hidden card ${index+1}`);
+    btn.setAttribute('aria-label',card.open||card.matched?`Card showing ${card.name}`:`Hidden card ${index+1}`);
   }
   function turnCard(index){
     if(turnLocked)return;
@@ -347,9 +390,14 @@
       moves++;$('moveScore').textContent=String(moves);
       const [a,b]=openCards;
       if(deck[a].symbol===deck[b].symbol){
+        const board=$('matchBoard');
+        const focused=document.activeElement;
         deck[a].matched=deck[b].matched=true;
         matched++;$('pairScore').textContent=`${matched} / 6`;
         paintCard(a);paintCard(b);openCards=[];
+        if(board.contains(focused) && focused.disabled){
+          (board.querySelector('button:not(:disabled)') ?? $('resetMatch')).focus();
+        }
         $('matchStatus').textContent=matched===6?`All six pairs found in ${moves} moves! ✨`:'A perfect match!';
         if(matched===6)showToast('Every little thing found its match ✦');
       }else{
@@ -366,7 +414,8 @@
   $('resetMatch').addEventListener('click',resetMatch);
 
   // Letter envelope: easy to personalize in content.js.
-  $('letterRead').querySelector('h2').textContent=CONTENT.letter.greeting;
+  const letterGreeting=$('letterRead').querySelector('h2');
+  letterGreeting.textContent=CONTENT.letter.greeting;
   const letterParagraphs=$('letterRead').querySelectorAll('p');
   letterParagraphs.forEach(p=>p.remove());
   const signoff=$('letterRead').querySelector('.letter-signoff');
@@ -380,8 +429,12 @@
     letterOpen=!letterOpen;
     $('letterRead').hidden=!letterOpen;
     $('sealedLetter').hidden=letterOpen;
-    $('letterToggle').textContent=letterOpen?'Close the letter ↶':'Open your letter ↗';
-    $('letterToggle').closest('.letter-stage').classList.toggle('open',letterOpen);
+    $('letterToggle').setAttribute('aria-expanded',String(letterOpen));
+    const toggle=$('letterToggle');
+    toggle.firstElementChild.textContent=letterOpen?'Close the letter':'Open your letter';
+    toggle.lastElementChild.textContent=letterOpen?'↶':'↗';
+    toggle.closest('.letter-stage').classList.toggle('open',letterOpen);
+    if(letterOpen) letterGreeting.focus();
   });
 
   // Garden: grow little flowers and cycle through original wishes.
@@ -392,6 +445,7 @@
     x=Math.min(94,Math.max(6,x));y=Math.min(91,Math.max(39,y));
     const flower=document.createElement('div');
     flower.className=`planted-flower variant-${planted%4}`;
+    flower.setAttribute('aria-hidden','true');
     flower.style.left=x+'%';flower.style.top=y+'%';
     const stem=document.createElement('span');stem.className='stem';
     const petal=document.createElement('span');petal.className='petal';petal.textContent=['✿','❀','✳','✾'][planted%4];
@@ -428,22 +482,21 @@
     $('birthdayStars').appendChild(el);
   }
   function finishFinale(){
-    $('lightStars').disabled=false;
+    $('lightStars').setAttribute('aria-disabled','false');
     $('lightStars').querySelector('span').textContent='Watch the stars again';
     $('finaleMessage').textContent=CONTENT.finaleMessage;
-    $('finaleMessage').hidden=false;
     $('finaleInstruction').textContent='Eighteen little lights, one very special person.';
     $('finaleStage').classList.add('lit');
   }
   $('lightStars').addEventListener('click',()=>{
+    if($('lightStars').getAttribute('aria-disabled')==='true') return;
     clearTimeout(finaleTimer);const run=++finaleRun;
     $('birthdayStars').replaceChildren();
-    $('finaleMessage').hidden=true;
+    $('finaleMessage').textContent='';
     $('finaleStage').classList.remove('lit');
     $('finaleInstruction').textContent='One star for every year…';
-    $('lightStars').disabled=true;
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduced){for(let i=0;i<18;i++)lightStar(i);finishFinale();return;}
+    $('lightStars').setAttribute('aria-disabled','true');
+    if(reducedMotion.matches){for(let i=0;i<18;i++)lightStar(i);finishFinale();return;}
     let i=0;
     function next(){
       if(run!==finaleRun)return;
@@ -458,77 +511,122 @@
   // from scratch by tools/generate_music.py. Play requires an explicit user click.
   function updateTrackLabel(){
     const track=tracks[currentScreen];
-    $('trackName').textContent=musicOn?`now playing · ${track.title}`:track.title;
-    $('nowPlaying').classList.toggle('playing',musicOn);
+    const playing=musicOn && activeAudio && !activeAudio.paused;
+    const label=playing?`now playing · ${activeAudio.dataset.title}`:track.title;
+    if($('trackName').textContent!==label) $('trackName').textContent=label;
+    $('nowPlaying').classList.toggle('playing',Boolean(playing));
     $('audioToggle').title=musicOn?`Pause ${track.title}`:`Play ${track.title}`;
   }
   function updateAudioButton(){
     $('audioToggle').classList.toggle('is-on',musicOn);
     $('audioToggle').setAttribute('aria-pressed',String(musicOn));
-    $('audioToggle').setAttribute('aria-label',musicOn?'Turn music off':'Turn music on');
+    $('audioToggle').setAttribute('aria-label',musicOn?'Sound on':'Sound off');
     $('audioToggle').querySelector('.audio-label').textContent=musicOn?'sound on':'sound off';
     updateTrackLabel();
   }
-  function fadeVolume(audio, from, to, duration, onComplete){
-    clearInterval(audioFade);
+  function releaseAudio(audio){
+    if(!audio) return;
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+  }
+  function cancelPendingAudio(){
+    const request=pendingAudio;
+    pendingAudio=null;
+    if(!request) return;
+    if(request.audio===activeAudio) activeAudio.pause();
+    else releaseAudio(request.audio);
+  }
+  function fadeAudio(next,target,duration){
+    cancelAnimationFrame(audioFade);
+    const playing=[activeAudio,outgoingAudio].filter(audio=>audio && audio!==next);
+    playing.sort((a,b)=>b.volume-a.volume);
+    const [previous=null,quieter]=playing;
+    releaseAudio(quieter);
+    activeAudio=next;
+    outgoingAudio=previous;
+    const nextVolume=next?.volume ?? 0;
+    const previousVolume=previous?.volume ?? 0;
     const start=performance.now();
-    audio.volume=from;
-    audioFade=setInterval(()=>{
-      const progress=Math.min(1,(performance.now()-start)/duration);
-      audio.volume=Math.max(0,Math.min(1,from+(to-from)*progress));
-      if(progress>=1){
-        clearInterval(audioFade);audioFade=null;
-        if(onComplete)onComplete();
+    function frame(time){
+      const progress=duration?Math.min(1,Math.max(0,(time-start)/duration)):1;
+      if(next) next.volume=nextVolume+(target-nextVolume)*progress;
+      if(previous) previous.volume=previousVolume*(1-progress);
+      if(progress<1){
+        audioFade=requestAnimationFrame(frame);
+      }else{
+        releaseAudio(previous);
+        outgoingAudio=null;
+        if(target===0){releaseAudio(next);activeAudio=null;}
       }
-    },30);
+    }
+    frame(start);
+  }
+  function audioFailed(){
+    musicOn=false;
+    cancelPendingAudio();
+    fadeAudio(null,0,0);
+    updateAudioButton();
+    showToast('Music couldn’t play. Tap sound to try again.');
   }
   function playSceneMusic(){
-    if(!musicOn)return;
+    if(!musicOn || document.hidden) return;
     const track=tracks[currentScreen];
-    if(activeAudio?.dataset.track===track.file){
-      if(activeAudio.paused)activeAudio.play().catch(()=>showToast('Tap sound to resume the music.'));
-      updateTrackLabel();
+    if(pendingAudio?.audio.dataset.track===track.file) return;
+    cancelPendingAudio();
+    const current=activeAudio?.dataset.track===track.file?activeAudio:null;
+    if(current && !current.paused){
+      fadeAudio(current,.62,800);
       return;
     }
-    const previous=activeAudio;
-    const previousVolume=previous?.volume??0;
-    // Calling play() immediately inside the click handler is important on iOS.
-    const next=new Audio(`assets/audio/${track.file}.mp3`);
-    next.dataset.track=track.file;
-    next.loop=true;next.volume=0;next.preload='auto';
-    activeAudio=next;
-    const thisEpoch=++audioEpoch;
-    // Keep the previous sound until the next can start; avoid a silent gap.
+    const next=current ?? new Audio(`assets/audio/${track.file}.mp3`);
+    if(!current){
+      next.dataset.track=track.file;
+      next.dataset.title=track.title;
+      next.loop=true;
+      next.volume=0;
+      next.addEventListener('error',()=>{
+        if(musicOn && next===activeAudio) audioFailed();
+      });
+      // Some mobile browsers only allow hardware volume controls.
+      if(next.volume!==0) fadeAudio(null,0,0);
+    }
+    const request={audio:next};
+    pendingAudio=request;
+    // Start inside the user gesture when available, and keep the old track
+    // audible until the next one can play.
     next.play().then(()=>{
-      if(thisEpoch!==audioEpoch){next.pause();return;}
-      if(previous){previous.pause();previous.currentTime=0;}
-      fadeVolume(next,0,.62,800);
+      if(pendingAudio!==request) return;
+      pendingAudio=null;
+      fadeAudio(next,.62,800);
+      updateTrackLabel();
     }).catch(()=>{
-      if(thisEpoch!==audioEpoch)return;
-      next.pause();activeAudio=previous;
-      if(previous){previous.volume=previousVolume;previous.play().catch(()=>{});}
-      musicOn=false;
-      updateAudioButton();
-      showToast('Music needs a tap to play on this browser.');
+      if(pendingAudio===request) audioFailed();
     });
   }
   $('audioToggle').addEventListener('click',()=>{
     musicOn=!musicOn;
     if(musicOn)playSceneMusic();
     else{
-      audioEpoch++;
-      if(activeAudio){
-        const old=activeAudio;activeAudio=null;
-        fadeVolume(old,old.volume,0,350,()=>{old.pause();old.currentTime=0;});
-      }
+      cancelPendingAudio();
+      fadeAudio(activeAudio,0,350);
     }
     updateAudioButton();
   });
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden&&activeAudio&&!activeAudio.paused)activeAudio.pause();
-    else if(!document.hidden&&musicOn&&activeAudio){
-      activeAudio.play().catch(()=>showToast('Tap sound to resume the music.'));
+    if(document.hidden){
+      cancelPendingAudio();
+      cancelAnimationFrame(audioFade);
+      releaseAudio(outgoingAudio);
+      outgoingAudio=null;
+      if(musicOn) activeAudio?.pause();
+      else{releaseAudio(activeAudio);activeAudio=null;}
+    }else{
+      playSceneMusic();
     }
+    updateTrackLabel();
   });
+  setScreen(isUnlocked()?'welcome':'gate',false);
+  paintCountdown();
   updateAudioButton();
 })();
