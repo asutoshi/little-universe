@@ -36,10 +36,10 @@ Do not activate GitHub Pages or change repository visibility until you're ready 
 - [ ] Decide when to make the code public for free Pages hosting.
 - [ ] Test the final published link before sending it to Laiba.
 
-## The One Photograph (pending image upload)
+## The One Photograph (approved photo uploaded)
 
 The hidden Polaroid in **The Last Star** becomes available only after the eighteen-star finale completes. The exact caption is set in `content.js`.
 
-**Before merging the photo feature**, upload the *approved naturally enhanced original* as `assets/photos/our-one-photograph.jpg` to the `feature/one-photograph` branch. Do not upload the earlier AI-recreated picture. The test suite intentionally fails if this approved JPG is absent.
+The approved naturally enhanced original is now stored at `assets/photos/our-one-photograph.jpg` on this feature branch. Do not replace it with the earlier AI-recreated image. The smoke test checks that it loads and reveals correctly.
 
 The repository is private now, but a future public GitHub Pages deployment will expose the JPG to visitors who know its URL. Only publish when the owner is comfortable with that.
