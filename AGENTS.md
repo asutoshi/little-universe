@@ -8,7 +8,7 @@ This repository contains a static birthday gift website for Laiba. The target re
 - Keep the countdown, entrance, six constellation memory stars, two mini-games, letter, garden and hidden 18-star finale functional.
 - Preserve the original personal details in `content.js`. Never invent dialogue, exact screenshots, dates, college enrollment outcomes, or personal experiences.
 - **The sixth memory, `The Next Chapter`, must remain entirely in English.** It describes a hope of attending the same college, not a certainty.
-- The letter is explicitly a SAMPLE and must not be presented as finished personal writing. Ask the creator before replacing it.
+- The letter contains the creator-approved birthday message. Ask the creator before changing it.
 - Do not add Minecraft or other copyrighted music. The six tracks in `assets/audio/` are original.
 - Do not commit private photographs without the creator's approval. All files become public if the repository is made public for free GitHub Pages.
 - Do not enable public Pages hosting or change repo visibility without explicit instruction.

@@ -1,7 +1,6 @@
 /**
  * A LITTLE UNIVERSE — personalization for Laiba's 18th birthday.
  * All six constellation entries come from real details supplied by the creator.
- * The letter below remains a SAMPLE. Replace before gifting.
  * Only include photos you're comfortable hosting on a public website.
  */
 window.BIRTHDAY_CONTENT = {
@@ -35,13 +34,27 @@ window.BIRTHDAY_CONTENT = {
     }
   ],
   letter: {
-    greeting: 'To my favorite person,',
+    greeting: "HAPPYYYY 18TH BIRTHDAYYY LAIBAAAA 😭❤️❤️",
     paragraphs: [
-      'SAMPLE LETTER: Somewhere between the smallest moments and the biggest memories, you became such an important part of my world.',
-      'So I made you a tiny universe — one you can explore, play in, and come back to whenever you want a reason to smile.',
-      'And the best part? Our story is still being written.'
-    ],
-    signoff: 'With all my heart, me ♡'
+      "BROOO HOW ARE YOU 18 ALREADYYY 😭😭 like you're literally an adult now but ik for a fact you're still gonna behave like the same little kid 💀",
+      "My stupid little LibiChibi is finally 18 huh 😭❤️",
+      "Okay jokes aside, idk how to start this properly but I really really hope you have the happiest birthday ever. You genuinely deserve so much happiness, and I wish I could somehow make today as special for you as you are to me.",
+      "Yk sometimes I just randomly think about you and wonder how someone can be this cute and this annoying at the same time 😭 like HOWWW. Teri zidd, tera clumsy hona, teri random harkatein, and the way you manage to be so sweet one moment and make me lose my mind the next 💀😭",
+      "But I love all of it. Like genuinely. Even the things I tease you about all the time.",
+      "And ik I don't always say things properly, sometimes I just annoy you instead of being sweet 😭 but I really hope you know how much you mean to me. You've become such a big part of my life that even the most normal days feel better when you're around. I love talking to you about literally anything, doing the most random stuff together, and just being ourselves without having to pretend or anything.",
+      "And listen, don't let this paragraph get to your head okay 😭 you're already stubborn enough.",
+      "I genuinely love how you're just YOU. You don't have to be perfect or have everything figured out. I love the silly, clumsy, stubborn, caring Laiba that I've gotten to know, and I hope you never feel like you have to change those little things about yourself.",
+      "Now that you're 18, there's gonna be so much new stuff ahead of you. Some things might be exciting, some might be scary, and some might not go exactly how you planned. But I hope you always believe in yourself, because I believe in you so much.",
+      "And obviouslyyy I really really hope we end up in the same college 😭 imagine the amount of nonsense we'd get up to together. But whatever happens, I just want to keep making more memories with you. We still have so much left to experience, yk?",
+      "Also I made this whole little website for you because apparently just saying happy birthday like a normal person wasn't enough for me 💀😭 I wanted you to have something that was completely yours, something you could come back to whenever you wanted.",
+      "I hope exploring it made you happy, even if just a little. Because making you happy is genuinely one of my favourite things.",
+      "Thank you for being you, Laiba. For all the laughs, the random conversations, the little things you do without even realizing, and for being such an important part of my life.",
+      "I hope this year is really really good to you. I hope you get everything you've been working towards, find so many new reasons to smile, and never forget how special you are.",
+      "And even though I'll probably continue annoying you for the rest of your life, I hope you know I'll always be cheering for you.",
+      "HAPPYYYY BIRTHDAY AGAINNN MY LIBICHIBIII 😭❤️",
+      { emphasis: "I LOVEEE YOUUU SO SO MUCHHH ❤️❤️" },
+      "Now go enjoy being 18, old woman 💀"
+    ]
   },
   wishes: [
     'For a year full of beautiful little moments.',
