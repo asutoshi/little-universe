@@ -291,7 +291,19 @@ def check_experience(browser, url, width, height, touch):
     expect(page.locator('#lightStars')).to_be_disabled()
     expect(page.locator('.birthday-light')).to_have_count(18)
     expect(page.locator('#finaleMessage')).to_have_text(page.evaluate('BIRTHDAY_CONTENT.finaleMessage'))
+    photo = page.locator('#onePhotoSecret')
+    expect(photo).to_be_visible()
+    asset = ROOT / 'assets/photos/our-one-photograph.jpg'
+    assert asset.is_file(), 'Approved photo needs to be uploaded to assets/photos/our-one-photograph.jpg'
+    activate(page.locator('#onePhotoToggle'), touch)
+    expect(page.locator('#onePhotoCard')).to_be_visible()
+    expect(page.locator('#onePhotoToggle')).to_have_attribute('aria-expanded', 'true')
+    expect(page.locator('#onePhotoCaption')).to_have_text('We don’t have many pictures together, but this one is special to me.')
+    assert page.locator('#onePhotoImage').evaluate('(image) => image.complete && image.naturalWidth > 0')
+    assert page.locator('#onePhotoImage').get_attribute('src') == 'assets/photos/our-one-photograph.jpg'
     check_layout(page)
+    activate(page.locator('#onePhotoToggle'), touch)
+    expect(page.locator('#onePhotoCard')).to_be_hidden()
     page.emulate_media(reduced_motion='reduce')
     activate(page.locator('#lightStars'), touch)
     expect(page.locator('.birthday-light')).to_have_count(18)
