@@ -470,8 +470,42 @@
     $('gardenMessage').textContent='A little garden of good things to come.';
   });
 
-  // A celebratory finale earned by visiting the four worlds. No photo/story
-  // placeholders are invented for the actual surprise.
+  // A celebratory finale earned by visiting all four worlds.
+  // The one shared photo stays concealed until all eighteen stars are lit.
+  const photoSecret=$('onePhotoSecret');
+  const photoToggle=$('onePhotoToggle');
+  const photoCard=$('onePhotoCard');
+  const photoImage=$('onePhotoImage');
+  $('onePhotoCaption').textContent=CONTENT.photograph.caption;
+  photoImage.alt=CONTENT.photograph.alt;
+  let photoOpen=false;
+  function closePhoto(restoreFocus=false){
+    photoOpen=false;
+    photoCard.hidden=true;
+    photoToggle.setAttribute('aria-expanded','false');
+    $('onePhotoToggleText').textContent='Open our photograph';
+    if(restoreFocus)photoToggle.focus({preventScroll:true});
+  }
+  photoToggle.addEventListener('click',()=>{
+    if(photoOpen){closePhoto(true);return}
+    photoToggle.disabled=true;
+    const reveal=()=>{
+      photoToggle.disabled=false;
+      photoOpen=true;
+      photoCard.hidden=false;
+      photoToggle.setAttribute('aria-expanded','true');
+      $('onePhotoToggleText').textContent='Close our photograph';
+      photoCard.focus({preventScroll:true});
+    };
+    const unavailable=()=>{
+      photoToggle.disabled=false;
+      showToast('Our little photograph is not available yet.');
+    };
+    photoImage.onload=reveal;
+    photoImage.onerror=unavailable;
+    if(photoImage.complete && photoImage.naturalWidth>0){reveal();return;}
+    photoImage.src=CONTENT.photograph.src;
+  });
   let finaleTimer=null,finaleRun=0;
   const points=Array.from({length:18},(_,i)=>{
     const angle=i*2.399963229728653;
@@ -491,12 +525,15 @@
     $('finaleMessage').textContent=CONTENT.finaleMessage;
     $('finaleInstruction').textContent='Eighteen little lights, one very special person.';
     $('finaleStage').classList.add('lit');
+    photoSecret.hidden=false;
   }
   $('lightStars').addEventListener('click',()=>{
     if($('lightStars').getAttribute('aria-disabled')==='true') return;
     clearTimeout(finaleTimer);const run=++finaleRun;
     $('birthdayStars').replaceChildren();
     $('finaleMessage').textContent='';
+    photoSecret.hidden=true;
+    closePhoto();
     $('finaleStage').classList.remove('lit');
     $('finaleInstruction').textContent='One star for every year…';
     $('lightStars').setAttribute('aria-disabled','true');

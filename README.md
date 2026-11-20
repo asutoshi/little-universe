@@ -35,3 +35,11 @@ Do not activate GitHub Pages or change repository visibility until you're ready 
 - [ ] Check the countdown and the 21 March 2027 00:00 IST unlock.
 - [ ] Decide when to make the code public for free Pages hosting.
 - [ ] Test the final published link before sending it to Laiba.
+
+## The One Photograph (approved photo uploaded)
+
+The hidden Polaroid in **The Last Star** becomes available only after the eighteen-star finale completes. The exact caption is set in `content.js`.
+
+The approved naturally enhanced original is now stored at `assets/photos/our-one-photograph.jpg` on this feature branch. Do not replace it with the earlier AI-recreated image. The smoke test checks that it loads and reveals correctly.
+
+The repository is private now, but a future public GitHub Pages deployment will expose the JPG to visitors who know its URL. Only publish when the owner is comfortable with that.

@@ -221,6 +221,20 @@
           <button class="btn btn-primary" type="button" id="lightStars"><span>Make a wish</span><span class="btn-arrow" aria-hidden="true">✦</span></button>
           <p id="finaleMessage" class="finale-message" role="status"></p>
           <p class="finale-footnote">A tiny wish under a sky of eighteen stars.</p>
+          <section id="onePhotoSecret" class="one-photo-secret" aria-labelledby="onePhotoHeading" hidden>
+            <p class="eyebrow">ONE LAST LITTLE MEMORY</p>
+            <h2 id="onePhotoHeading">The One <em>Photograph.</em></h2>
+            <p class="photo-secret-note">I saved one little thing for the very end.</p>
+            <button type="button" class="btn btn-primary one-photo-toggle" id="onePhotoToggle" aria-expanded="false" aria-controls="onePhotoCard">
+              <span id="onePhotoToggleText">Open our photograph</span><span class="btn-arrow" aria-hidden="true">↗</span>
+            </button>
+            <figure id="onePhotoCard" class="one-photo-card" tabindex="-1" hidden>
+              <div class="one-photo-paper">
+                <img id="onePhotoImage" width="1280" height="720" alt="" decoding="async" />
+                <figcaption id="onePhotoCaption"></figcaption>
+              </div>
+            </figure>
+          </section>
         </div>
       </div>
     </section>

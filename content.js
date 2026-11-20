@@ -56,6 +56,11 @@ window.BIRTHDAY_CONTENT = {
       "Now go enjoy being 18, old woman 💀"
     ]
   },
+  photograph: {
+    src: 'assets/photos/our-one-photograph.jpg',
+    alt: 'Laiba and me, smiling together in our one shared photograph.',
+    caption: 'We don’t have many pictures together, but this one is special to me.'
+  },
   wishes: [
     'For a year full of beautiful little moments.',
     'For more adventures than we can count.',
