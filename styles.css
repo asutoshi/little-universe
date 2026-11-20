@@ -344,3 +344,18 @@ h1 em{font-style:italic;font-weight:400;color:var(--gold-hi)}
 .future-vignette.revealed .future-link{opacity:0}
 @media (prefers-reduced-motion:reduce){.future-star{transition:none}}
 @media(max-width:480px){.vignette-art{height:125px}.future-vignette .vignette-art{height:165px}.future-star{font-size:33px}.campus-building{font-size:92px}}
+
+/* The One Photograph — a hidden reveal earned after lighting all eighteen stars. */
+.one-photo-secret{max-width:680px;margin:54px auto 12px;padding:34px 16px 10px;text-align:center;border-top:1px solid rgba(226,195,150,.24)}
+.one-photo-secret .eyebrow{justify-content:center}
+.one-photo-secret h2{font:500 clamp(42px,7vw,66px)/1.06 var(--serif);margin:19px 0 12px;color:var(--cream);letter-spacing:-.025em}
+.one-photo-secret h2 em{font-weight:400;color:var(--gold-hi)}
+.photo-secret-note{font:italic 20px/1.5 var(--serif);color:#c7b9b8;margin:0 auto 23px}
+.one-photo-toggle{margin:auto;min-width:min(100%,255px)}
+.one-photo-card{width:min(100%,545px);margin:42px auto 10px;outline-offset:10px;animation:onePhotoArrive .8s cubic-bezier(.2,.8,.2,1) both}
+.one-photo-paper{padding:clamp(10px,2.4vw,18px) clamp(10px,2.4vw,18px) clamp(22px,4vw,35px);border-radius:2px;background:#eee6d9;box-shadow:0 25px 75px #0009,0 0 35px #e9c89923;transform:rotate(-1.5deg)}
+.one-photo-paper img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#292434;border-radius:1px}
+.one-photo-paper figcaption{margin:22px auto 0;max-width:90%;font:italic clamp(18px,3.2vw,24px)/1.45 var(--serif);color:#463d49}
+@keyframes onePhotoArrive{from{opacity:0;transform:translateY(27px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:590px){.one-photo-secret{margin-top:42px;padding-left:0;padding-right:0}.one-photo-card{margin-top:30px}.photo-secret-note{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.one-photo-card{animation:none}}
