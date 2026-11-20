@@ -18,7 +18,7 @@ Music starts only after a user gesture, due to browser autoplay restrictions.
 
 ## Where to personalize
 
-Edit `content.js`: `memories`, `letter`, `wishes`, and `finaleMessage`. The letter is a **SAMPLE** and must be replaced before the gift. Optional photographs can go in `assets/photos/`, referenced by each memory's `photo` field. Only add photos you are comfortable sharing publicly when the site is published.
+Edit `content.js`: `memories`, `letter`, `wishes`, and `finaleMessage`. Optional photographs can go in `assets/photos/`, referenced by each memory's `photo` field. Only add photos you are comfortable sharing publicly when the site is published.
 
 ## GitHub/Codex workflow
 
@@ -29,7 +29,7 @@ Keep this repository private while developing. Connect the repository to Codex C
 Do not activate GitHub Pages or change repository visibility until you're ready for the link to be accessible. For now, develop privately.
 
 ## Launch checklist
-- [ ] Replace sample letter and review wishes/finale.
+- [ ] Review wishes/finale.
 - [ ] Add approved photos and captions if wanted.
 - [ ] Test on a physical phone and laptop with sound on/off.
 - [ ] Check the countdown and the 21 March 2027 00:00 IST unlock.
